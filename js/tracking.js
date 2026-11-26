@@ -30,7 +30,6 @@ async function recordVisit() {
       visitorId, page, device,
       browser: /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Other",
       lastSeen: serverTimestamp(),
-      site: location.hostname
     }, { merge: true });
   } catch (e) { console.warn("Visitor tracking could not be recorded.", e); }
 }
