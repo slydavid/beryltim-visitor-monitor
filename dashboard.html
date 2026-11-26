@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17213f"><title>Dashboard | Beryltim Visitor Monitor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand"><span class="brand-mark small">B</span><span><b>BERYLTIM</b><small>VISITOR MONITOR</small></span></div>
+    <nav>
+      <a class="nav-link active" href="#overview" data-view="overview">▦ <span>Overview</span></a>
+      <a class="nav-link" href="#live" data-view="live">◉ <span>Live visitors</span></a>
+      <a class="nav-link" href="#activity" data-view="activity">↗ <span>Visit activity</span></a>
+      <a class="nav-link" href="#contacts" data-view="contacts">✉ <span>Email contacts</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="secure-note">● <span>Private dashboard</span></div><button id="logout-btn" class="logout-btn">↪ <span>Sign out</span></button></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <button class="mobile-menu" id="menu-btn" aria-label="Open menu">☰</button>
+      <div><p class="eyebrow">BERYLTIM CONSULT LTD</p><h1 id="page-title">Overview</h1></div>
+      <div class="topbar-right"><span class="status-dot"></span><span>Connected dashboard</span></div>
+    </header>
+
+    <section class="view active" id="view-overview">
+      <div class="welcome-row"><div><h2>Website performance</h2><p class="muted">A quick look at activity on your website.</p></div><span class="date-chip" id="today-label">Today</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total visits</span><span class="stat-icon">↗</span></div><strong id="total-visits">—</strong><small>Recorded visits</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Live visitors</span><span class="stat-icon green">◉</span></div><strong id="active-visitors">—</strong><small>Active in the last 2 minutes</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Collected emails</span><span class="stat-icon">✉</span></div><strong id="total-contacts">—</strong><small>Visitors who subscribed</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pages tracked</span><span class="stat-icon">▤</span></div><strong id="pages-tracked">—</strong><small>Distinct pages seen</small></article>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><div><h3>Recent visitor activity</h3><p class="muted">Latest page visits recorded by your tracking code.</p></div><button class="text-btn" data-go="activity">View all →</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Page</th><th>Device</th><th>Location</th><th>Last seen</th></tr></thead><tbody id="recent-table"><tr><td colspan="4" class="empty">Waiting for your first tracked visit.</td></tr></tbody></table></div>
+      </div>
+      <div class="notice"><b>Setup still required</b><span>Connect your Firebase project and add the tracking snippet to Beryltim's website. The dashboard will then show real visitor data.</span></div>
+    </section>
+
+    <section class="view" id="view-live">
+      <div class="section-intro"><h2>Live visitors</h2><p class="muted">Visitors active within the last two minutes. Location is approximate and may not be available.</p></div>
+      <div class="panel"><div class="panel-heading"><h3>Currently active</h3><span class="live-label"><i></i> LIVE</span></div><div class="table-wrap"><table><thead><tr><th>Visitor</th><th>Current page</th><th>Device</th><th>Last activity</th></tr></thead><tbody id="live-table"><tr><td colspan="4" class="empty">No live visitors yet.</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="view" id="view-activity">
+      <div class="section-intro"><h2>Visit activity</h2><p class="muted">A record of page views received from your website.</p></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>Page</th><th>Visitor ID</th><th>Device</th><th>Time</th></tr></thead><tbody id="activity-table"><tr><td colspan="4" class="empty">No activity recorded yet.</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="view" id="view-contacts">
+      <div class="section-intro"><h2>Email contacts</h2><p class="muted">People who voluntarily submitted their email address through your website form.</p></div>
+      <div class="panel"><div class="panel-heading"><h3>Subscribers</h3><span class="muted" id="contact-count">0 contacts</span></div><div class="table-wrap"><table><thead><tr><th>Email address</th><th>Consent</th><th>Date subscribed</th></tr></thead><tbody id="contacts-table"><tr><td colspan="3" class="empty">No subscribers yet.</td></tr></tbody></table></div></div>
+      <div class="notice"><b>Email campaigns are not enabled yet</b><span>This first version safely collects opted-in contacts. Sending bulk email requires a trusted email service and a protected server-side function; never put a private email API key in browser JavaScript.</span></div>
+    </section>
+    <footer>© <span id="year"></span> Beryltim Consult Ltd · Visitor Monitor</footer>
+  </main>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
