@@ -6,11 +6,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const config = {
-  apiKey: "PASTE_YOUR_FIREBASE_WEB_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyDA1LsLtdK994-xgv5LUnTDnSn0a4Wz-Ms",
+  authDomain: "beryltimconsult.firebaseapp.com",
+  projectId: "beryltimconsult",
+  appId: "1:488185847193:web:401606c2075631ef118708"
 };
+
 const app = initializeApp(config, "beryltim-public-tracker");
 const db = getFirestore(app);
 const KEY = "beryltim_visitor_id";
